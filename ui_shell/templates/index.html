@@ -3,59 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Waste Reduction Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-    <h1>🌱 Waste Reduction Analyzer</h1>
+    <div class="container">
 
-    <p>Analyze your daily waste habits and get personalized recommendations.</p>
+        <header class="hero">
+            <div class="icon">🌱</div>
 
-    <form method="POST">
+            <h1>Waste Reduction Analyzer</h1>
 
-        <label for="plastic">Plastic usage:</label>
-        <select id="plastic" name="plastic">
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-        </select>
+            <p>
+                Analyze your daily waste habits and get
+                personalized recommendations.
+            </p>
+        </header>
 
-        <br><br>
 
-        <label for="recycling">Recycling habit:</label>
-        <select id="recycling" name="recycling">
-            <option value="good">Good</option>
-            <option value="average">Average</option>
-            <option value="poor">Poor</option>
-        </select>
+        <main class="card">
 
-        <br><br>
+            <h2>Analyze Your Waste Habits</h2>
 
-        <label for="food_waste">Food waste:</label>
-        <select id="food_waste" name="food_waste">
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-        </select>
+            <form method="POST">
 
-        <br><br>
+                <div class="form-group">
 
-        <button type="submit">Analyze My Waste</button>
+                    <label for="plastic">
+                        Plastic Usage
+                    </label>
 
-    </form>
+                    <select id="plastic" name="plastic">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
 
-    {% if result %}
-        <hr>
+                </div>
 
-        <h2>Analysis Result</h2>
 
-        <p><strong>Waste Category:</strong> {{ result.category }}</p>
+                <div class="form-group">
 
-        <p><strong>Recycling Score:</strong> {{ result.score }}/100</p>
+                    <label for="recycling">
+                        Recycling Habit
+                    </label>
 
-        <p><strong>Recommendation:</strong> {{ result.recommendation }}</p>
-    {% endif %}
+                    <select id="recycling" name="recycling">
+                        <option value="good">Good</option>
+                        <option value="average">Average</option>
+                        <option value="poor">Poor</option>
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="food_waste">
+                        Food Waste
+                    </label>
+
+                    <select id="food_waste" name="food_waste">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+
+                </div>
+
+
+                <button type="submit">
+                    Analyze My Waste
+                </button>
+
+            </form>
+
+        </main>
+
+
+        {% if result %}
+
+        <section class="result-card">
+
+            <h2>📊 Analysis Result</h2>
+
+            <div class="result-item">
+                <strong>Waste Category</strong>
+                <span>{{ result.category }}</span>
+            </div>
+
+            <div class="result-item">
+                <strong>Recycling Score</strong>
+                <span>{{ result.score }}/100</span>
+            </div>
+
+            <div class="result-item">
+                <strong>Recommendation</strong>
+                <span>{{ result.recommendation }}</span>
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <footer>
+            <p>🌍 Small changes today. A cleaner tomorrow.</p>
+        </footer>
+
+    </div>
 
 </body>
 </html>
