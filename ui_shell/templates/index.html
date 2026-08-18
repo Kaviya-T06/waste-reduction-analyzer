@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteWise | Waste Reduction Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">🌱</div>
+        <div>
+            <div class="brand-name">WasteWise</div>
+            <div class="brand-tagline">Sustainable living, made simple</div>
+        </div>
+    </div>
+
+    <div class="top-status">
+        <span class="status-dot"></span>
+        AI Sustainability Analyzer
+    </div>
+</header>
+
+
+<main class="page">
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                🌍 SMART WASTE ANALYSIS
+            </div>
+
+            <h1>
+                Understand Your Waste.<br>
+                <span>Improve Your Impact.</span>
+            </h1>
+
+            <p>
+                Analyze your everyday waste habits and discover how
+                eco-friendly your lifestyle really is.
+            </p>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>♻️</strong>
+                    <span>Waste Tracking</span>
+                </div>
+
+                <div>
+                    <strong>🌱</strong>
+                    <span>Eco Insights</span>
+                </div>
+
+                <div>
+                    <strong>🤖</strong>
+                    <span>AI Prediction</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="leaf-circle">
+                🌿
+            </div>
+
+            <div class="floating-card floating-one">
+                ♻️
+                <span>Reduce Waste</span>
+            </div>
+
+            <div class="floating-card floating-two">
+                🌎
+                <span>Protect Earth</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="analyzer-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">STEP 01</span>
+                <h2>Tell us about your habits</h2>
+                <p>
+                    Enter a few details about your household and waste patterns.
+                </p>
+            </div>
+
+            <div class="progress-badge">
+                🌱 Ready to analyze
+            </div>
+        </div>
+
+
+        <form method="POST" class="analyzer-form">
+
+            <div class="input-section">
+
+                <div class="input-section-title">
+                    <span class="section-icon">👤</span>
+                    <div>
+                        <h3>Basic Information</h3>
+                        <p>Tell us a little about your household.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Age</label>
+                        <div class="input-wrapper">
+                            <span>👤</span>
+                            <input
+                                type="number"
+                                name="age"
+                                min="1"
+                                placeholder="e.g. 22"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Household Size</label>
+                        <div class="input-wrapper">
+                            <span>👨‍👩‍👧</span>
+                            <input
+                                type="number"
+                                name="household_size"
+                                min="1"
+                                placeholder="e.g. 4"
+                                required>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="input-section">
+
+                <div class="input-section-title">
+                    <span class="section-icon">🗑️</span>
+                    <div>
+                        <h3>Waste Generation</h3>
+                        <p>Estimate your household waste in kilograms.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Plastic Waste <small>kg</small></label>
+                        <div class="input-wrapper">
+                            <span>🧴</span>
+                            <input
+                                type="number"
+                                name="plastic_waste_kg"
+                                step="0.01"
+                                min="0"
+                                placeholder="e.g. 1.25"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Paper Waste <small>kg</small></label>
+                        <div class="input-wrapper">
+                            <span>📄</span>
+                            <input
+                                type="number"
+                                name="paper_waste_kg"
+                                step="0.01"
+                                min="0"
+                                placeholder="e.g. 0.75"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Food Waste <small>kg</small></label>
+                        <div class="input-wrapper">
+                            <span>🍎</span>
+                            <input
+                                type="number"
+                                name="food_waste_kg"
+                                step="0.01"
+                                min="0"
+                                placeholder="e.g. 1.50"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Total Waste <small>kg</small></label>
+                        <div class="input-wrapper">
+                            <span>🗑️</span>
+                            <input
+                                type="number"
+                                name="total_waste_kg"
+                                step="0.01"
+                                min="0"
+                                placeholder="e.g. 3.50"
+                                required>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="input-section">
+
+                <div class="input-section-title">
+                    <span class="section-icon">♻️</span>
+                    <div>
+                        <h3>Recycling & Sustainability</h3>
+                        <p>Describe your current sustainable practices.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Recycling Frequency</label>
+                        <div class="input-wrapper">
+                            <span>♻️</span>
+                            <input
+                                type="number"
+                                name="recycling_frequency"
+                                min="0"
+                                placeholder="e.g. 3"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Recycling Rate</label>
+                        <div class="input-wrapper">
+                            <span>📊</span>
+                            <input
+                                type="number"
+                                name="recycling_rate"
+                                step="0.001"
+                                min="0"
+                                max="1"
+                                placeholder="0 - 1"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Waste Segregation</label>
+                        <select name="waste_segregation" required>
+                            <option value="">Select option</option>
+                            <option value="0">❌ No</option>
+                            <option value="1">✅ Yes</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Reusable Products</label>
+                        <select name="reusable_products" required>
+                            <option value="">Select option</option>
+                            <option value="0">❌ No</option>
+                            <option value="1">✅ Yes</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Composting</label>
+                        <select name="composting" required>
+                            <option value="">Select option</option>
+                            <option value="0">❌ No</option>
+                            <option value="1">✅ Yes</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Awareness Score</label>
+                        <div class="input-wrapper">
+                            <span>🧠</span>
+                            <input
+                                type="number"
+                                name="awareness_score"
+                                min="0"
+                                max="100"
+                                placeholder="0 - 100"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Recycling Score</label>
+                        <div class="input-wrapper">
+                            <span>⭐</span>
+                            <input
+                                type="number"
+                                name="recycling_score"
+                                min="0"
+                                max="100"
+                                placeholder="0 - 100"
+                                required>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="analyze-area">
+
+                <div class="analyze-message">
+                    <span>🤖</span>
+                    <div>
+                        <strong>Ready for your AI analysis?</strong>
+                        <p>
+                            Your habits will be evaluated using our trained
+                            machine learning model.
+                        </p>
+                    </div>
+                </div>
+
+                <button type="submit" class="analyze-button">
+                    <span>ANALYZE MY HABITS</span>
+                    <strong>→</strong>
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    {% if prediction %}
+
+    <section class="result-section" id="result-section">
+
+        <div class="result-header">
+            <div>
+                <span class="section-label">STEP 02</span>
+                <h2>Your Sustainability Result</h2>
+                <p>Your AI-powered waste habit analysis is ready.</p>
+            </div>
+
+            <div class="result-check">
+                ✓ Analysis Complete
+            </div>
+        </div>
+
+
+        <div class="result-dashboard">
+
+            <div class="score-panel
+                {% if prediction == 'Eco-Friendly' %}
+                    result-eco
+                {% elif prediction == 'Moderate' %}
+                    result-moderate
+                {% else %}
+                    result-improvement
+                {% endif %}">
+
+                <div class="score-circle">
+                    <div>
+                        {% if prediction == "Eco-Friendly" %}
+                            <span>🌱</span>
+                            <small>EXCELLENT</small>
+                        {% elif prediction == "Moderate" %}
+                            <span>🌤️</span>
+                            <small>KEEP GOING</small>
+                        {% else %}
+                            <span>⚠️</span>
+                            <small>TAKE ACTION</small>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="prediction-badge">
+                    {% if prediction == "Eco-Friendly" %}
+                        🌱 Eco-Friendly
+                    {% elif prediction == "Moderate" %}
+                        🌤️ Moderate
+                    {% else %}
+                        ⚠️ Needs Improvement
+                    {% endif %}
+                </div>
+
+            </div>
+
+
+            <div class="result-details">
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">
+                        {% if prediction == "Eco-Friendly" %}
+                            🌱
+                        {% elif prediction == "Moderate" %}
+                            ♻️
+                        {% else %}
+                            ⚠️
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <span>Waste Habit Category</span>
+                        <strong>
+                            {% if prediction == "Eco-Friendly" %}
+                                🌱 Eco-Friendly
+                            {% elif prediction == "Moderate" %}
+                                🌤️ Moderate
+                            {% else %}
+                                ⚠️ Needs Improvement
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                {% if prediction == "Eco-Friendly" %}
+
+                <div class="recommendation eco">
+                    <div class="recommendation-icon">🌟</div>
+                    <div>
+                        <span>RECOMMENDATION</span>
+                        <p>
+                            Excellent! Keep following your sustainable habits
+                            and continue reducing unnecessary waste.
+                        </p>
+                    </div>
+                </div>
+
+                {% elif prediction == "Moderate" %}
+
+                <div class="recommendation moderate">
+                    <div class="recommendation-icon">💡</div>
+                    <div>
+                        <span>RECOMMENDATION</span>
+                        <p>
+                            Good start! Improve waste segregation, recycling
+                            and reusable product usage.
+                        </p>
+                    </div>
+                </div>
+
+                {% else %}
+
+                <div class="recommendation improve">
+                    <div class="recommendation-icon">⚠️</div>
+                    <div>
+                        <span>RECOMMENDATION</span>
+                        <p>
+                            Try reducing plastic waste and increasing your
+                            recycling and sustainable practices.
+                        </p>
+                    </div>
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="actions-section">
+
+            <div class="actions-heading">
+                <span class="section-label">NEXT STEPS</span>
+                <h3>Small actions. Big impact.</h3>
+            </div>
+
+
+            <div class="action-grid">
+
+                <div class="action-card">
+                    <div>🧴</div>
+                    <strong>Reduce Plastic</strong>
+                    <p>Choose reusable alternatives whenever possible.</p>
+                </div>
+
+
+                <div class="action-card">
+                    <div>♻️</div>
+                    <strong>Recycle More</strong>
+                    <p>Separate recyclable materials from general waste.</p>
+                </div>
+
+
+                <div class="action-card">
+                    <div>🌱</div>
+                    <strong>Compost</strong>
+                    <p>Turn organic waste into something useful.</p>
+                </div>
+
+
+                <div class="action-card">
+                    <div>🛍️</div>
+                    <strong>Reuse</strong>
+                    <p>Reduce disposable products in your daily life.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <section class="impact-strip">
+
+        <div>
+            <span>🌎</span>
+            <strong>Reduce Waste</strong>
+            <small>Lower your environmental footprint</small>
+        </div>
+
+        <div>
+            <span>♻️</span>
+            <strong>Recycle Better</strong>
+            <small>Give materials another life</small>
+        </div>
+
+        <div>
+            <span>🌱</span>
+            <strong>Live Sustainably</strong>
+            <small>Build better everyday habits</small>
+        </div>
+
+    </section>
+
+
+    <footer>
+        <strong>WasteWise</strong> • AI-Based Sustainability Project
+        <span>Made for a greener future 🌍</span>
+    </footer>
+
+</main>
+
+
+{% if prediction %}
+<script>
+    window.addEventListener("load", function () {
+        const result = document.getElementById("result-section");
+
+        if (result) {
+            setTimeout(function () {
+                result.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }, 300);
+        }
+    });
+</script>
+{% endif %}
+
+</body>
+</html>
